@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이력서 — 김개똥 (콘텐츠 마케터)</title>
+    <style>
+        /* ==========================================
+           Font Definitions (Local Fonts)
+           ========================================== */
+        @font-face {
+            font-family: 'KyoboHandwriting';
+            src: url('font/KyoboHandwriting2025lyb.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Pretendard';
+            src: url('font/Pretendard-Regular.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Pretendard';
+            src: url('font/Pretendard-Medium.otf') format('opentype');
+            font-weight: 500;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Pretendard';
+            src: url('font/Pretendard-SemiBold.otf') format('opentype');
+            font-weight: 600;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Pretendard';
+            src: url('font/Pretendard-Bold.otf') format('opentype');
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        /* ==========================================
+           Apple Pages Minimalist Design Variables
+           ========================================== */
+        :root {
+            --color-bg-page: #ffffff;
+            --color-bg-brand-box: #FAF7F2;  /* Soft Warm Beige quote box */
+            --color-accent: #0284c7;        /* Sky Blue */
+            --color-text-main: #1f2937;     /* Deep Slate */
+            --color-text-muted: #4b5563;    /* Cool Gray */
+            --color-text-light: #9ca3af;
+            --color-border: #e5e7eb;        /* Light Gray */
+            --font-display: 'KyoboHandwriting', sans-serif;
+            --font-body: 'Pretendard', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-main);
+            background-color: #f3f4f6;
+            line-height: 1.6;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* A4 Page Container (Apple Pages Template Ratio) */
+        .resume-page {
+            width: 210mm;
+            min-height: 297mm;
+            background: var(--color-bg-page);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            position: relative;
+        }
+
+        /* ==========================================
+           Header Block (Name, Image & Slogan)
+           ========================================== */
+        .header-block {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 30px;
+            align-items: center;
+            border-bottom: 2px solid var(--color-text-main);
+            padding-bottom: 24px;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .name-row {
+            display: flex;
+            align-items: baseline;
+            gap: 15px;
+        }
+
+        .name-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--color-text-main);
+        }
+
+        .job-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Contact Details formatted as horizontal meta line */
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.88rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        .contact-item a {
+            color: var(--color-text-main);
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-border);
+            transition: border-color 0.2s ease;
+        }
+
+        .contact-item a:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+
+        /* Brand Statement */
+        .brand-statement {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            line-height: 1.4;
+            color: var(--color-text-main);
+            background-color: var(--color-bg-brand-box);
+            padding: 10px 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-accent);
+            word-break: keep-all;
+            margin-top: 5px;
+            max-width: 580px;
+        }
+
+        .header-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .avatar-img {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ==========================================
+           Asymmetric Two-Column Section Layout
+           (Classic Apple Pages Template Style)
+           ========================================== */
+        .content-section {
+            display: grid;
+            grid-template-columns: 2.2fr 7.8fr;
+            gap: 25px;
+        }
+
+        .section-left {
+            text-align: left;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--color-text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            padding-top: 2px;
+        }
+
+        .section-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Experience Items */
+        .experience-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .item-company {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--color-text-main);
+        }
+
+        .item-date {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        .item-role {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-accent);
+        }
+
+        .item-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-left: 2px;
+        }
+
+        .item-bullets li {
+            font-size: 0.88rem;
+            position: relative;
+            padding-left: 14px;
+            color: var(--color-text-muted);
+        }
+
+        .item-bullets li::before {
+            content: "▪";
+            color: var(--color-accent);
+            position: absolute;
+            left: 0;
+            font-size: 0.65rem;
+            top: 2px;
+        }
+
+        .highlight-badge {
+            background-color: var(--color-bg-brand-box);
+            border-left: 2px solid var(--color-accent);
+            padding: 4px 8px;
+            font-weight: 600;
+            color: #0369a1;
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 0.85rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Core Strengths Block */
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .strength-card {
+            background: var(--color-bg-brand-box);
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+        }
+
+        .strength-card h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--color-text-main);
+            margin-bottom: 4px;
+        }
+
+        .strength-card p {
+            font-size: 0.78rem;
+            color: var(--color-text-muted);
+            line-height: 1.35;
+        }
+
+        /* Skills grid list */
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skill-category-row {
+            display: grid;
+            grid-template-columns: 2fr 8fr;
+            font-size: 0.88rem;
+            align-items: center;
+        }
+
+        .skill-cat-title {
+            font-weight: 700;
+            color: var(--color-text-main);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tag {
+            font-size: 0.78rem;
+            background: #f3f4f6;
+            color: var(--color-text-main);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            border: 1px solid var(--color-border);
+        }
+
+        /* Education Details */
+        .edu-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .edu-school {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .edu-details {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Section divider line */
+        .divider {
+            height: 1px;
+            background-color: var(--color-border);
+            width: 100%;
+        }
+
+        /* Print Info overlay */
+        .print-tip {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1f2937;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        /* ==========================================
+           Print Stylesheet Optimization
+           ========================================== */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .resume-page {
+                width: 210mm;
+                height: 297mm;
+                box-shadow: none;
+                padding: 50px 60px;
+            }
+            .print-tip {
+                display: none;
+            }
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-tip">🖨️ 브라우저에서 인쇄(Cmd+P)를 눌러 PDF로 저장하세요.</div>
+
+    <div class="resume-page">
+        <!-- HEADER BLOCK -->
+        <header class="header-block">
+            <div class="header-left">
+                <div class="name-row">
+                    <h1 class="name-title">김개똥</h1>
+                    <span class="job-title">콘텐츠 마케터</span>
+                </div>
+                
+                <!-- Contact info row -->
+                <div class="contact-row">
+                    <span class="contact-item">📧 <a href="mailto:gaeddong.kim@email.com">gaeddong.kim@email.com</a></span>
+                    <span class="contact-item">🔗 <a href="https://blog.naver.com/gaeddong_marketing" target="_blank">네이버 블로그</a></span>
+                    <span class="contact-item">📍 단국대학교 경영학부 마케팅 전공</span>
+                </div>
+
+                <!-- Handwriting slogan -->
+                <div class="brand-statement">
+                    "흐릿함을 명료함으로, 길을 만들어내는 마케터 김개똥 입니다."
+                </div>
+            </div>
+            <div class="header-right">
+                <img src="image/Gemini_Generated_Image_r1dkj7r1dkj7r1dk.png" alt="김개똥 프로필" class="avatar-img">
+            </div>
+        </header>
+
+        <!-- 1. CORE STRENGTHS -->
+        <section class="content-section">
+            <div class="section-left">
+                <h3 class="section-title">Core Strengths</h3>
+            </div>
+            <div class="section-right">
+                <div class="strengths-grid">
+                    <div class="strength-card">
+                        <h4>데이터 기반 트래픽 설계</h4>
+                        <p>키워드 조회 분석 및 블로그 SEO 세부 가이드라인 적용 트래픽 30% 증대 기여</p>
+                    </div>
+                    <div class="strength-card">
+                        <h4>숏폼 크리에이티브</h4>
+                        <p>릴스/틱톡 최신 밈 분석 및 3초 후킹 영상 콘티 작성/촬영 편집 15만 뷰 달성</p>
+                    </div>
+                    <div class="strength-card">
+                        <h4>크리에이티브 리더십</h4>
+                        <p>다학제 조직 협업 기획 리딩 및 타겟 관점 연출 디렉팅 동아리 프로젝트 1위</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- 2. WORK EXPERIENCE -->
+        <section class="content-section">
+            <div class="section-left">
+                <h3 class="section-title">Experience</h3>
+            </div>
+            <div class="section-right">
+                <!-- Startup C -->
+                <div class="experience-item">
+                    <div class="item-header">
+                        <span class="item-company">스타트업 C</span>
+                        <span class="item-date">2025. 07 - 2025. 12</span>
+                    </div>
+                    <div class="item-role">콘텐츠 에디터 인턴</div>
+                    <ul class="item-bullets">
+                        <li>자사 블로그 및 뉴스레터 아티클 기획/작성 (주 2회 정기 발행 및 유입 채널 셋업)</li>
+                        <li>2030 직장인 타겟 페르소나 분석을 통한 공감형 '오피스 라이프 팁' 시리즈 기획</li>
+                        <li>구글/네이버 키워드 도구를 활용한 검색량 데이터 분석 및 SEO 가이드라인 적용</li>
+                        <li>
+                            <span class="highlight-badge">성과: 전 분기 대비 블로그 오가닉 트래픽 30% 증대 기여</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Agency M -->
+                <div class="experience-item" style="margin-top: 10px;">
+                    <div class="item-header">
+                        <span class="item-company">에이전시 M</span>
+                        <span class="item-date">2024. 12 - 2025. 02</span>
+                    </div>
+                    <div class="item-role">소셜 미디어 마케터 인턴</div>
+                    <ul class="item-bullets">
+                        <li>주요 F&B 브랜드 고객사 공식 인스타그램 콘텐츠(릴스, 카드뉴스) 기획 및 직접 제작</li>
+                        <li>틱톡 및 릴스 급부상 밈(Meme)과 챌린지를 접목한 숏폼 콘티 기획, 촬영 보조 및 컷 편집</li>
+                        <li>경쟁 채널 인게이지먼트 분석 및 월간 SNS 성과 리포트 도출</li>
+                        <li>
+                            <span class="highlight-badge">성과: 자체 기획 릴스 오가닉 조회수 15만 회 달성 & 계정 팔로워 10% 증가</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- 3. EXTRA ACTIVITIES -->
+        <section class="content-section">
+            <div class="section-left">
+                <h3 class="section-title">Activities</h3>
+            </div>
+            <div class="section-right">
+                <!-- Mindmap -->
+                <div class="experience-item">
+                    <div class="item-header">
+                        <span class="item-company">연합 마케팅 동아리 '마인드맵'</span>
+                        <span class="item-date">2024. 03 - 2024. 12</span>
+                    </div>
+                    <div class="item-role">크리에이티브 팀장</div>
+                    <ul class="item-bullets">
+                        <li>뷰티 브랜드 성수동 팝업스토어 홍보 Z세대 타겟 B급 페이크 다큐 숏폼 총괄 기획 및 연출</li>
+                        <li>가상 친환경 화장품 브랜드 '그린무드' 런칭 및 페르소나 맞춤형 인스타그램 3개월 운영 리드</li>
+                        <li>
+                            <span class="highlight-badge">성과: 동아리 내 최종 프로젝트 발표 1위 수상 (참신함 및 소통 반응 우수)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Dankook Editors -->
+                <div class="experience-item" style="margin-top: 10px;">
+                    <div class="item-header">
+                        <span class="item-company">교내 매거진 동아리 '단국에디터스'</span>
+                        <span class="item-date">2023. 03 - 2023. 12</span>
+                    </div>
+                    <div class="item-role">에디터</div>
+                    <ul class="item-bullets">
+                        <li>캠퍼스 라이프 관련 기사 작성 및 졸업생·교내 우수 창업팀 심층 인터뷰 기획/발행</li>
+                        <li>녹취록 가공 및 레이아웃 텍스트 배치 에디팅 수행</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- 4. EDUCATION & SKILLS -->
+        <section class="content-section">
+            <div class="section-left">
+                <h3 class="section-title">Edu & Skills</h3>
+            </div>
+            <div class="section-right" style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- Education -->
+                <div class="edu-item">
+                    <div class="item-header">
+                        <span class="edu-school">단국대학교 경영학부</span>
+                        <span class="item-date">2022. 03 - 2026. 02</span>
+                    </div>
+                    <div class="edu-details">
+                        마케팅 심화 전공 (학점: 3.8 / 4.5) | 주요 과목: 디지털 마케팅, 브랜드 커뮤니케이션, 광고 기획
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="skills-container">
+                    <div class="skill-category-row">
+                        <span class="skill-cat-title">기획 & 에디팅</span>
+                        <div class="skill-tags">
+                            <span class="skill-tag">카피라이팅</span>
+                            <span class="skill-tag">SEO 글쓰기</span>
+                            <span class="skill-tag">인터뷰 기획</span>
+                        </div>
+                    </div>
+                    <div class="skill-category-row" style="margin-top: 4px;">
+                        <span class="skill-cat-title">디자인 & 영상</span>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Premiere Pro</span>
+                            <span class="skill-tag">Photoshop</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">CapCut</span>
+                        </div>
+                    </div>
+                    <div class="skill-category-row" style="margin-top: 4px;">
+                        <span class="skill-cat-title">채널 & 생산성</span>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Instagram</span>
+                            <span class="skill-tag">Notion</span>
+                            <span class="skill-tag">Slack</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
